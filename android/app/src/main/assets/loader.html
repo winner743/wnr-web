@@ -1,16 +1,16 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <body style="background:#14121f;color:#eee;font-family:system-ui;text-align:center;padding:40px">
-<h3>Wnr mcp test version 1.0</h3><p id="m">Mencari server...</p>
+<h3>Wnr mcp test version 1.0</h3><p id="m">Looking for the server...</p>
 <script>
 async function go() {
   try {
     const res = await fetch('https://raw.githubusercontent.com/winner743/wnr-web/main/server.json?t=' + Date.now(), { cache: 'no-store' });
     const url = (await res.json()).url;
-    if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url)) throw new Error('alamat server tidak valid');
+    if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url)) throw new Error('invalid server address');
     await fetch(url + '/app', { mode: 'no-cors' });
     location.replace(url + '/app');
   } catch (e) {
-    document.getElementById('m').textContent = 'Server belum aktif. Nyalakan Termux. Coba lagi otomatis...';
+    document.getElementById('m').textContent = 'Server is not running yet. Start Termux. Retrying automatically...';
     setTimeout(go, 5000);
   }
 }
