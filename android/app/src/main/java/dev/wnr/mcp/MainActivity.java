@@ -1,6 +1,8 @@
 package dev.wnr.mcp;
 
 import android.app.Activity;
+import android.content.SharedPreferences;
+import android.webkit.JavascriptInterface;
 import android.os.Bundle;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
@@ -20,6 +22,7 @@ public class MainActivity extends Activity {
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
         web.setWebChromeClient(new WebChromeClient());
+        web.addJavascriptInterface(new Store(), "WnrStore");
         web.setWebViewClient(new WebViewClient() {
             @Override
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
@@ -33,6 +36,22 @@ public class MainActivity extends Activity {
         });
         setContentView(web);
         web.loadUrl(LOADER);
+    }
+
+    private class Store {
+        private SharedPreferences prefs() {
+            return getSharedPreferences("wnr", MODE_PRIVATE);
+        }
+
+        @JavascriptInterface
+        public String get() {
+            return prefs().getString("session", "");
+        }
+
+        @JavascriptInterface
+        public void set(String value) {
+            prefs().edit().putString("session", value).apply();
+        }
     }
 
     @Override
