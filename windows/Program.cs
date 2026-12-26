@@ -24,7 +24,7 @@ static class Program
             }
             catch (Exception error)
             {
-                MessageBox.Show("WebView2 gagal: " + error.Message);
+                MessageBox.Show("WebView2 failed: " + error.Message);
                 form.Close();
             }
         };
